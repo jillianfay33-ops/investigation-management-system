@@ -22,12 +22,22 @@ def dashboard(request):
 
     return render(request, "investigations/dashboard.html", context)
 
+
 def cases_list(request):
-    cases = Case.objects.all().order_by("-date_opened")
+    cases = (
+        Case.objects
+        .all()
+        .order_by("-date_opened")
+        .prefetch_related(
+            "assignments__investigator",
+            "case_witnesses__witness"
+        )
+    )
 
     return render(request, "investigations/cases.html", {
         "cases": cases
     })
+
 
 def investigators_list(request):
     investigators = Investigator.objects.all().order_by("last_name")
