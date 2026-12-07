@@ -1,5 +1,9 @@
 # Investigation Management System
 
+Live Application
+
+Public URL:(https://investigation-management-system-config-1ty7qyyqf-jill24.vercel.app/)
+
 ## Project Overview
 
 The Investigation Management System is a web-based application designed for law enforcement agencies. It assists detectives, investigators, and police administrators in organizing and managing criminal investigation records in one centralized system.
@@ -60,13 +64,17 @@ If an error occurs during the transaction, the database can roll back the change
 
 ## Running the Project Locally
 
-1. Clone the GitHub repository
-2. Create and activate a Python virtual environment
-3. Install Django, psycopg, dj-database-url, and python-dotenv
-4. Create a `.env` file in the main project folder
-5. Add PostgreSQL connection string to the `.env` file using the variable `DATABASE_URL`
-6. Run database migrations
-7. Start the Django development server
+1. Clone the GitHub repository.
+2. Create and activate a Python virtual environment.
+3. Navigate to the config directory, where manage.py is located.
+4. Install the required packages:
+pip install django psycopg[binary] dj-database-url python-dotenv
+5. Create a .env file in the main project folder.
+6. Add your PostgreSQL connection string using the variable DATABASE_URL.
+7. Run database migrations:
+python manage.py migrate
+8. Start the development server:
+python manage.py runserver
 
 The `.env` file is excluded from GitHub to protect database credentials.
 
