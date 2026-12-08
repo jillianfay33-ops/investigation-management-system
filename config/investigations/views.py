@@ -101,11 +101,32 @@ def witnesses_list(request):
         "witnesses": witnesses
     })
 
+
 def case_updates_list(request):
+    if request.method == "POST":
+        case_id = request.POST.get("case")
+        investigator_id = request.POST.get("investigator")
+        notes = request.POST.get("notes", "").strip()
+
+        if case_id and investigator_id and notes:
+            CaseUpdate.objects.create(
+                case_id=case_id,
+                investigator_id=investigator_id,
+                notes=notes
+            )
+
+            return redirect("/case-updates/")
+
     updates = CaseUpdate.objects.all().order_by("-update_date")
+    cases = Case.objects.all()
+    investigators = Investigator.objects.all()
+
     return render(request, "investigations/case_updates.html", {
-        "updates": updates
+        "updates": updates,
+        "cases": cases,
+        "investigators": investigators
     })
+
 
 def assignments_list(request):
     assignments = CaseAssignment.objects.all().select_related(

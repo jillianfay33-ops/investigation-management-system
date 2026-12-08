@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,8 +25,56 @@
     <div class="container mt-5">
         <h2 class="mb-4">Case Updates</h2>
 
+        <!-- Add New Case Update -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h5 class="mb-3">Add New Case Update</h5>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Case</label>
+                        <select name="case" class="form-select" required>
+                            <option value="">Select a case</option>
+                            {% for case in cases %}
+                            <option value="{{ case.pk }}">
+                                {{ case.case_number }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Investigator</label>
+                        <select name="investigator" class="form-select" required>
+                            <option value="">Select an investigator</option>
+                            {% for investigator in investigators %}
+                            <option value="{{ investigator.pk }}">
+                                {{ investigator.first_name }} {{ investigator.last_name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Update Notes</label>
+                        <textarea name="notes" class="form-control"
+                            rows="3" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Save Case Update
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Existing Case Updates -->
         <div class="card shadow-sm">
             <div class="card-body">
+                <h5 class="mb-3">Existing Case Updates</h5>
+
                 <table class="table table-striped table-hover">
                     <thead>
                         <tr>
